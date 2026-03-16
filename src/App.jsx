@@ -1,7 +1,7 @@
 import { useState } from "react";
 import LightPillar from "./ReactBitBG/LightPillars";
 import InputBox from "./Components/InputBox";
-import SplitText from "./ReactBitBG/SplitText";
+import SplitText from "./ReactBitBG/splitText";
 import useCurrrencyInfo from "./hooks/useCurrencyInfo";
 
 // Adjust the import path as needed
@@ -19,7 +19,7 @@ function App() {
   const option = Object.keys(currencyInfo);
 
   const swap = (e) => {
-    e.preventDefaul();
+    e.preventDefault();
     setFrom(to);
     setTo(from);
     setConvertedAmount(amount);
