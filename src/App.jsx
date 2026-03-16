@@ -106,7 +106,7 @@ function App() {
                   </button>
                 </div>
                 <div className="w-full mt-1">
-                  <InputBox  />
+                  <InputBox />
                 </div>
               </form>
             </div>
