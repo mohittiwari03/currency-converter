@@ -9,9 +9,9 @@ function useCurrencyInfo(currency)  {
         fetch(url)
         .then((res) => res.json())
         .then((res) => setData(res.conversion_rates))
-        // console.log(data);
+        console.log(data);
     }, [currency])
-    console.log(data);
+    
     return data;
 }
 

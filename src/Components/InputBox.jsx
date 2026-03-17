@@ -1,5 +1,4 @@
 import React, { useId } from "react";
-import { div } from "three/tsl";
 
 function InputBox({
   label,
@@ -40,15 +39,15 @@ function InputBox({
       <div className="w-1/2 flex flex-wrap justify-end text-right">
         <p className=" mb-2 w-full uppercase text-black font-semibold font-serif" >Currency  Type</p>
         <select
-          className="rounded-lg px-1 py-1  cursor-pointer outline-none"
+          className="rounded-lg px-1 py-1  cursor-pointer outline-none bg-white/10 text-black max-h-10"
           value={selectCurrency}
           onChange={(e) => onCurrencyChange && onCurrencyChange(e.target.value)}
           disabled={currencyDisable}
         >
           {" "}
-          {currencyOption.map((currency) => {
-            <option value={Number(currency)} key={Number(currency)}>
-              {Number(currency)}
+          {Array.isArray(currencyOption) && currencyOption.map(function(currency) {
+            return <option className="bg-pink-500/65 font-semibold " value={currency} key={currency}>
+              {currency}
             </option>;
           })}{" "}
         </select>

@@ -7,16 +7,15 @@ import useCurrrencyInfo from "./hooks/useCurrencyInfo";
 // Adjust the import path as needed
 
 function App() {
-  const [count, setCount] = useState(0);
 
-  const [amount, setAmount] = useState(0);
-  const [from, setFrom] = useState("usd");
-  const [to, setTo] = useState("inr");
+  const [amount, setAmount] = useState("");
+  const [from, setFrom] = useState("USD");
+  const [to, setTo] = useState("INR");
   const [convertedAmount, setConvertedAmount] = useState(0);
 
   const currencyInfo = useCurrrencyInfo(from);
 
-  const option = Object.keys(currencyInfo);
+  const option = currencyInfo ? Object.keys(currencyInfo) : [] ;
 
   const swap = (e) => {
     e.preventDefault();
@@ -26,7 +25,8 @@ function App() {
     setAmount(convertedAmount);
   };
 
-  const convert = () => {
+  const convert = (e) => {
+    e.preventDefault();
     setConvertedAmount(amount * currencyInfo[to]);
   };
 
@@ -92,9 +92,17 @@ function App() {
             />
 
             <div className="relative z-10 text-white">
-              <form action="">
+              <form >
                 <div className="w-full mb-1">
-                  <InputBox />
+                  <InputBox 
+                  label="from"
+                  amount={amount}
+                  currencyOption={option}
+                  selectCurrency={from}
+                  onAmountChange={(amount) => setAmount(amount)}
+                  onCurrencyChange={ (currency) => setAmount(amount)}
+                  amountDisable={false}
+                  />
                 </div>
                 <div className="relative w-full h-0.5">
                   <button
@@ -106,8 +114,21 @@ function App() {
                   </button>
                 </div>
                 <div className="w-full mt-1">
-                  <InputBox />
+                  <InputBox 
+                  label="to"
+                  amount={convertedAmount}
+                  currencyOption={option}
+                  selectCurrency={to}
+                  onCurrencyChange={(currency) => setTo(currency)}
+                  amountDisable={true}
+                   />
                 </div>
+                <button className="w-full mt-4 bg-pink-500 hover:bg-cyan-400 text-black font-bold py-2 px-4 rounded-lg"
+                type="submit" 
+                onClick={convert}
+                >
+                  Convet {from} to {to}
+                </button>
               </form>
             </div>
           </div>
