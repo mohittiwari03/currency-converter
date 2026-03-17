@@ -41,7 +41,7 @@ function App() {
       `}</style>
 
       {/* Main wrapper must have relative positioning to contain the absolute LightPillar */}
-      <div className="relative w-full h-screen bg-black overflow-hidden">
+      <div className="relative w-full h-screen bg-black overflow-hidden sm:bg-slate-500">
         <LightPillar
           topColor="#fe398e"
           bottomColor="#2afef0"
